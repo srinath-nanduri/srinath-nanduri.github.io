@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinath Nanduri — Portfolio</title>
+<link rel="icon" href="favico/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favico/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favico/favicon-16x16.png">
+<link rel="apple-touch-icon" href="favico/apple-touch-icon.png">
+<style>
+  :root{--bg:#0b0d12;--card:#141823;--text:#e7e9ee;--muted:#8b93a7;--accent:#7c5cff;--accent2:#00d4ff;--easy:#00b8a3;--med:#ffc01e;--hard:#ff375f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  nav{position:fixed;inset:0 0 auto;display:flex;justify-content:center;gap:clamp(.6rem,3vw,2rem);padding:1rem;background:rgba(11,13,18,.7);backdrop-filter:blur(10px);z-index:10;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  nav .links{display:contents}
+  .brand,.burger{display:none}
+  @media(max-width:439px){
+    nav{justify-content:space-between;align-items:center}
+    .brand{display:block;color:var(--text);font-weight:700;font-size:1rem}
+    .burger{display:block;background:none;border:0;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+    nav .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(11,13,18,.95);padding:0 1rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+    nav.open .links{max-height:20rem;padding:.5rem 1rem 1rem}
+    nav .links a{padding:.6rem 0;font-size:1rem}
+  }
+  section{min-height:100vh;padding:6rem clamp(1rem,6vw,6rem) 4rem;max-width:1200px;margin:auto}
+  h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:2rem}
+  h2 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Hero */
+  #home{display:grid;place-content:center;text-align:center;position:relative;max-width:none;overflow:hidden}
+  .blob{position:absolute;width:40vmax;height:40vmax;border-radius:50%;filter:blur(80px);opacity:.35;animation:float 12s ease-in-out infinite;z-index:-1}
+  .blob.a{background:var(--accent);top:-10vmax;left:-10vmax}
+  .blob.b{background:var(--accent2);bottom:-10vmax;right:-10vmax;animation-delay:-6s}
+  @keyframes float{50%{transform:translate(8vmax,6vmax) scale(1.15)}}
+  #home h1{font-size:clamp(2.5rem,10vw,6rem);line-height:1.05;letter-spacing:-.02em;animation:rise 1s ease both}
+  .tagline{font-size:clamp(1rem,3vw,1.4rem);color:var(--muted);margin-top:1rem;min-height:1.6em}
+  .caret{display:inline-block;width:2px;background:var(--accent2);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;translate:-50%;color:var(--muted);animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem}
+  .card{background:var(--card);border:1px solid #222838;border-radius:14px;padding:1.4rem;transition:transform .3s,border-color .3s}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .card h3{margin-bottom:.4rem}
+  .card p,.meta{color:var(--muted);font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+  .tags span{font-size:.75rem;padding:.2rem .6rem;border-radius:99px;background:#1f2536;color:var(--accent2)}
+  .skill{margin-bottom:1rem}
+  .bar{height:8px;background:#1f2536;border-radius:99px;overflow:hidden;margin-top:.3rem}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s ease}
+  .timeline{border-left:2px solid #222838;padding-left:1.5rem}
+  .timeline .card{margin-bottom:1.2rem;position:relative}
+  .timeline .card::before{content:"";position:absolute;left:calc(-1.5rem - 7px);top:1.6rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* LeetCode */
+  #lc-title{cursor:pointer;display:inline-flex;align-items:center;gap:.6rem}
+  #lc-title small{font-size:.8rem;color:var(--muted);border:1px solid #333a4d;padding:.2rem .6rem;border-radius:99px;transition:.2s}
+  #lc-title:hover small{color:var(--text);border-color:var(--accent)}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .filters button,.filters input{background:var(--card);color:var(--text);border:1px solid #2a3042;padding:.5rem .9rem;border-radius:8px;font:inherit;cursor:pointer}
+  .filters input{cursor:text;flex:1;min-width:160px}
+  .filters button.active{border-color:var(--accent);color:var(--accent2)}
+  .table-wrap{max-height:60vh;overflow:auto;border-radius:12px;border:1px solid #222838}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid #1c2130}
+  th{position:sticky;top:0;background:var(--card)}
+  td a{color:var(--text);text-decoration:none} td a:hover{color:var(--accent2)}
+  .Easy{color:var(--easy)} .Medium{color:var(--med)} .Hard{color:var(--hard)}
+  @media(max-width:560px){.hide-sm{display:none}}
+
+  /* Dashboard modal */
+  dialog{margin:auto;width:min(900px,94vw);max-height:90vh;background:var(--bg);color:var(--text);border:1px solid #2a3042;border-radius:16px;padding:clamp(1rem,4vw,2rem)}
+  dialog[open]{animation:rise .4s ease}
+  dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+  .close{float:right;background:none;border:0;color:var(--muted);font-size:1.6rem;cursor:pointer}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1.2rem 0}
+  .stat b{display:block;font-size:2rem}
+  .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+  .donut{width:180px;aspect-ratio:1;border-radius:50%;margin:1rem auto;display:grid;place-content:center;mask:radial-gradient(circle,transparent 55%,#000 56%);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%)}
+  .legend{display:flex;justify-content:center;gap:1rem;font-size:.85rem}
+  .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(12px,1fr));gap:3px}
+  .heat i{aspect-ratio:1;border-radius:2px;background:#1c2130}
+
+  footer{text-align:center;color:var(--muted);padding:2rem;font-size:.85rem}
+  @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#home">Srinath Nanduri</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <div class="links" id="nav-links">
+    <a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#accolades">Accolades</a><a href="#education">Education</a><a href="#leetcode">LeetCode</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="blob a"></div><div class="blob b"></div>
+  <h1>Srinath Nanduri</h1>
+  <p class="tagline"><span id="typed"></span><span class="caret">&nbsp;</span></p>
+  <a class="scroll-hint" href="#skills" aria-label="Scroll down">↓</a>
+</section>
+
+<section id="skills">
+  <h2 class="reveal">My <span>Talents</span></h2>
+  <div class="grid" id="skill-list"></div>
+</section>
+
+<section id="projects">
+  <h2 class="reveal">Featured <span>Projects</span></h2>
+  <div class="grid" id="project-list"></div>
+</section>
+
+<section id="accolades">
+  <h2 class="reveal"><span>Accolades</span></h2>
+  <div class="grid" id="accolade-list"></div>
+</section>
+
+<section id="education">
+  <h2 class="reveal"><span>Education</span></h2>
+  <div class="timeline" id="edu-list"></div>
+</section>
+
+<section id="leetcode">
+  <h2 class="reveal" id="lc-title" role="button" tabindex="0"><span>LeetCode</span> <small>📊 view analytics</small></h2>
+  <div class="filters reveal">
+    <input id="search" placeholder="Search problems…" aria-label="Search problems">
+    <button class="active" data-d="All">All</button><button data-d="Easy">Easy</button>
+    <button data-d="Medium">Medium</button><button data-d="Hard">Hard</button>
+  </div>
+  <div class="table-wrap reveal">
+    <table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th class="hide-sm">Topic</th><th class="hide-sm">Solved</th></tr></thead>
+    <tbody id="lc-body"></tbody></table>
+  </div>
+</section>
+
+<dialog id="dash">
+  <button class="close" aria-label="Close">×</button>
+  <h2><span>LeetCode</span> Analytics</h2>
+  <div class="stats" id="stats"></div>
+  <div class="dash">
+    <div class="card"><h3>By Difficulty</h3><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div>
+    <div class="card"><h3>Top Topics</h3><div id="topics"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Activity (last 26 weeks)</h3><div class="heat" id="heat"></div></div>
+  </div>
+</dialog>
+
+<footer>© <span id="yr"></span> Srinath Nanduri · Built with plain HTML, CSS & JS</footer>
+
+<script>
+// ===== EDIT YOUR CONTENT HERE =====
+const DATA = {
+  taglines: ["Full-Stack Developer", "Problem Solver", "Building things that matter"],
+  skills: [["Python",90],["React",70],["Node.js",75],["SQL",70],["Data Structures & Algorithms",88]],
+  projects: [
+    {title:"Infosys (Current)", desc:"Developing a one stop shop for legacy finance - US bank applications", tags:["Python","Parallel Processing", "TBs data"], link:"#"},
+    {title:"Voyaah", desc:"Luxury Hotel Aggregation Platform", tags:["React","Python", "FastAPI"], link:"#"},
+    {title:"Onix OnSpend", desc:"Cloud Reseller Billing Platform", tags:["Google Guice","GCP", "SQL"], link:"#"},
+    {title:"Maruti Suzuki", desc:"Serviz-App - Warranty Approval System", tags:["Java","SQL", "Docker"], link:"#"},
+    {title:"REPM", desc:"Real Estate Portfolio Management - PWA", tags:["Nextjs","SQL", "RestAPI"], link:"#"},
+  ],
+  accolades: [
+    {title:"🏆 Hackathon Winner", desc:"AI First Infosys, 2025"},
+    {title:"📜 AWS Cloud Practitioner Certification", desc:"AWS, 2023"},
+    {title:"📜 Neural Networks and Deep Learning", desc:"Coursera, 2022"},
+
+  ],
+  education: [
+    {title:"B.Tech in Information Technology", meta:"KJSIEIT · 2018 – 2022", desc:"CGPA: 9.3 / 10"},
+    {title:"Scaler DSA Programmer", meta:"Scaler · 2022 – 2024", desc:"DSA Programmer"},
+  ],
+  // [id, title, difficulty, topic, date solved YYYY-MM-DD]
+  leetcode: [[1,"Two Sum","Easy","Array","2025-02-26","two-sum"],[2,"Add Two Numbers","Medium","Linked List","2026-12-01","add-two-numbers"],[9,"Palindrome Number","Easy","Math","2025-02-26","palindrome-number"],[13,"Roman to Integer","Easy","Hash Table","2025-02-26","roman-to-integer"],[14,"Longest Common Prefix","Easy","Array","2025-02-26","longest-common-prefix"],[20,"Valid Parentheses","Easy","String","2025-03-02","valid-parentheses"],[21,"Merge Two Sorted Lists","Easy","Linked List","2025-03-02","merge-two-sorted-lists"],[26,"Remove Duplicates from Sorted Array","Easy","Array","2025-03-02","remove-duplicates-from-sorted-array"],[27,"Remove Element","Easy","Array","2025-03-02","remove-element"],[28,"Find the Index of the First Occurrence in a String","Easy","Two Pointers","2025-03-03","find-the-index-of-the-first-occurrence-in-a-string"],[35,"Search Insert Position","Easy","Array","2025-03-03","search-insert-position"],[58,"Length of Last Word","Easy","String","2025-03-03","length-of-last-word"],[66,"Plus One","Easy","Array","2026-12-04","plus-one"],[69,"Sqrt(x)","Easy","Math","2026-12-04","sqrtx"],[70,"Climbing Stairs","Easy","Math","2026-12-04","climbing-stairs"],[83,"Remove Duplicates from Sorted List","Easy","Linked List","2026-12-07","remove-duplicates-from-sorted-list"],[141,"Linked List Cycle","Easy","Hash Table","2026-12-07","linked-list-cycle"],[160,"Intersection of Two Linked Lists","Easy","Hash Table","2026-12-07","intersection-of-two-linked-lists"],[167,"Two Sum II - Input Array Is Sorted","Medium","Array","2025-02-26","two-sum-ii-input-array-is-sorted"],[203,"Remove Linked List Elements","Easy","Linked List","2026-12-07","remove-linked-list-elements"],[206,"Reverse Linked List","Easy","Linked List","2026-12-07","reverse-linked-list"],[234,"Palindrome Linked List","Easy","Linked List","2026-12-07","palindrome-linked-list"]]
+
+};
+// ==================================
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const burger = $('.burger');
+burger.onclick = () => burger.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+document.querySelectorAll('nav .links a').forEach(a => a.addEventListener('click', () => { $('nav').classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+$('#yr').textContent = new Date().getFullYear();
+
+// Typewriter
+(function type(i=0, j=0, del=false){
+  const t = DATA.taglines[i % DATA.taglines.length];
+  $('#typed').textContent = t.slice(0, j);
+  if (!del && j === t.length) return setTimeout(() => type(i, j, true), 1600);
+  if (del && j === 0) return type(i + 1, 0, false);
+  setTimeout(() => type(i, j + (del ? -1 : 1), del), del ? 40 : 80);
+})();
+
+// Render sections
+$('#skill-list').innerHTML = DATA.skills.map(([n,v]) =>
+  `<div class="card reveal skill"><b>${esc(n)}</b><div class="bar"><i data-w="${v}%"></i></div></div>`).join('');
+$('#project-list').innerHTML = DATA.projects.map(p =>
+  `<a class="card reveal" href="${esc(p.link)}" style="color:inherit;text-decoration:none"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+   <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></a>`).join('');
+$('#accolade-list').innerHTML = DATA.accolades.map(a =>
+  `<div class="card reveal"><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></div>`).join('');
+$('#edu-list').innerHTML = DATA.education.map(e =>
+  `<div class="card reveal"><h3>${esc(e.title)}</h3><div class="meta">${esc(e.meta)}</div><p>${esc(e.desc)}</p></div>`).join('');
+
+// LeetCode table
+let diff = 'All';
+function renderLC(){
+  const q = $('#search').value.toLowerCase();
+  const rows = DATA.leetcode.filter(([,t,d,tp]) => (diff==='All'||d===diff) && (t+' '+tp).toLowerCase().includes(q));
+  $('#lc-body').innerHTML = rows.map(([id,t,d,tp,dt,s]) =>
+    `<tr><td>${id}</td><td><a href="https://leetcode.com/problems/${esc(s || slug(t))}/" target="_blank" rel="noopener">${esc(t)}</a></td>
+     <td class="${d}">${d}</td><td class="hide-sm">${esc(tp)}</td><td class="hide-sm">${dt}</td></tr>`).join('')
+    || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">No problems match</td></tr>';
+}
+$('#search').oninput = renderLC;
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+  document.querySelector('.filters .active').classList.remove('active');
+  b.classList.add('active'); diff = b.dataset.d; renderLC();
+});
+renderLC();
+// Daily-updated list from the GitHub Action; inline DATA.leetcode stays as fallback (e.g. opened via file://)
+fetch('leetcode.json').then(r => r.json()).then(d => { DATA.leetcode = d; renderLC(); }).catch(() => {});
+
+// Dashboard
+function openDash(){
+  const L = DATA.leetcode, n = L.length || 1;
+  const c = {Easy:0,Medium:0,Hard:0}; L.forEach(p => c[p[2]]++);
+  const topics = {}; L.forEach(p => topics[p[3]] = (topics[p[3]]||0) + 1);
+  const days = new Set(L.map(p => p[4]));
+  $('#stats').innerHTML = [["Total Solved",L.length],["Easy",c.Easy],["Medium",c.Medium],["Hard",c.Hard],["Topics",Object.keys(topics).length]]
+    .map(([k,v]) => `<div class="card stat"><span class="meta">${k}</span><b class="${k}">${v}</b></div>`).join('');
+  const e = c.Easy/n*100, m = e + c.Medium/n*100;
+  $('#donut').style.background = `conic-gradient(var(--easy) 0 ${e}%, var(--med) 0 ${m}%, var(--hard) 0)`;
+  $('#legend').innerHTML = Object.entries(c).map(([k,v]) => `<span class="${k}">● ${k} ${Math.round(v/n*100)}%</span>`).join('');
+  const top = Object.entries(topics).sort((a,b) => b[1]-a[1]).slice(0,6), max = top[0]?.[1] || 1;
+  $('#topics').innerHTML = top.map(([k,v]) => `<div class="skill"><span class="meta">${esc(k)} · ${v}</span><div class="bar"><i style="width:${v/max*100}%"></i></div></div>`).join('');
+  const today = new Date(); let cells = '';
+  for (let i = 181; i >= 0; i--) {
+    const d = new Date(today - i*864e5).toISOString().slice(0,10);
+    cells += `<i title="${d}" style="${days.has(d)?'background:var(--accent2)':''}"></i>`;
+  }
+  $('#heat').innerHTML = cells;
+  $('#dash').showModal();
+}
+$('#lc-title').onclick = openDash;
+$('#lc-title').onkeydown = e => (e.key==='Enter'||e.key===' ') && (e.preventDefault(), openDash());
+$('.close').onclick = () => $('#dash').close();
+$('#dash').onclick = e => e.target === $('#dash') && $('#dash').close();
+
+// Scroll reveal + skill bar fill
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('show');
+  en.target.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w);
+  io.unobserve(en.target);
+}), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
