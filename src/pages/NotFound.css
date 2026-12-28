@@ -1,0 +1,53 @@
+.not-found-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.not-found-content {
+  width: 100%;
+  max-width: 500px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  gap: 15px;
+}
+
+.not-found-content h1 {
+  font-size: 70px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.not-found-content p {
+  font-size: 18px;
+  color: #999999;
+  margin-bottom: 15px;
+}
+
+.tenor-gif-embed {
+  width: 100%;
+  max-width: 450px;
+}
+
+
+.not-found-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.00943 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}

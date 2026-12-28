@@ -1,0 +1,135 @@
+/* .contact-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 900px;
+  min-height: 100vh;
+  padding: 0 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 50px;
+
+  border: 2px solid #333;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+  }
+} */
+
+
+
+.contact-container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Profile picture */
+.profile-image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.06);
+}
+
+.contact-container h2 {
+  margin-top: 25px;
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.contact-subtitle {
+  color: #888;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* Social links grid */
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Individual social card */
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 20px 10px;
+  border-radius: 12px;
+
+  text-decoration: none;
+  color: inherit;
+
+  background: rgba(128, 128, 128, 0.07);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.social-link img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.social-link span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.social-link:hover {
+  transform: translateY(-6px);
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .social-links {
+    grid-template-columns: repeat(2, 120px);
+    gap: 15px;
+  }
+
+  .profile-image {
+    width: 125px;
+    height: 125px;
+  }
+}
